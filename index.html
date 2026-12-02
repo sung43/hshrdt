@@ -12,7 +12,7 @@
 </head>
 <body>
 
-<button class="snd" id="snd" aria-pressed="false" title="효과음은 Web Audio로 실시간 합성됩니다"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3v10l-4-3H3z" fill="currentColor"/><path id="sndW" d="M13 7q2 3 0 6M15 5q4 5 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".3"/></svg><span id="sndT">소리 끔</span></button>
+<button class="snd hint" id="snd" aria-pressed="false" title="효과음은 Web Audio로 실시간 합성됩니다"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3v10l-4-3H3z" fill="currentColor"/><path id="sndW" d="M13 7q2 3 0 6M15 5q4 5 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".3"/></svg><span id="sndT">소리 켜기</span></button>
 <header class="hero" id="top">
  <canvas id="smoke" aria-hidden="true"></canvas>
  <canvas id="fx" aria-hidden="true"></canvas>
@@ -118,7 +118,7 @@
    </div>
    <div class="st-f">
     <div class="scan">
-     <div class="scan-h"><span>신체 변화</span><span id="scanT">20분</span></div>
+     <div class="scan-h"><span>신체 변화 · 끌어 회전</span><span id="scanT">20분</span></div>
      <canvas id="bodyC" aria-label="장기별 회복 상태를 빛으로 보여주는 3D 인체. 마우스로 돌려 볼 수 있습니다."></canvas>
      <div class="ecg"><span aria-hidden="true">심박</span><div aria-hidden="true"><svg viewBox="0 0 300 28"><path id="ecgP" d="M0 14H50L56 8L62 21L68 2L74 26L80 14H150L156 8L162 21L168 2L174 26L180 14H300" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linejoin="round"/></svg></div><b id="bpm" aria-live="off">92 BPM</b></div>
     </div>
@@ -155,7 +155,7 @@
    <div class="cr ndx"><span>나스닥100 연 14.25% 복리</span><div class="trk"><i id="barNdx"></i></div><b id="vNdx"></b></div>
    <div class="cr my"><span id="lMy">내 이자율 연 5% 복리</span><div class="trk"><i id="barMy"></i></div><b id="vMy"></b></div>
   </div>
-  <button class="zg" id="zg" aria-pressed="false">계속 피운다면?</button>
+  <button id="zg" aria-pressed="false">계속 피운다면?</button>
   </div>
   <div class="studio">
    <canvas id="srC" aria-label="아낀 돈으로 살 수 있는 제품이 쌓이는 쇼룸"></canvas>

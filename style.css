@@ -22,6 +22,8 @@ button{font:inherit;cursor:pointer}
 /* SOUND */
 .snd{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(20,24,25,.9);color:#e9f1f1;font-size:13px}
 .snd svg{width:18px;height:18px}
+.snd.hint[aria-pressed=false]{animation:sndPulse 2.2s ease-out 1.2s 3}
+@keyframes sndPulse{0%{box-shadow:0 0 0 0 rgba(255,90,31,.6)}70%,100%{box-shadow:0 0 0 14px rgba(255,90,31,0)}}
 @media(max-width:760px){.snd{width:44px;height:44px;padding:0;justify-content:center}.snd span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}.snd[aria-pressed=true]{background:rgba(255,90,31,.9);border-color:transparent;color:#fff}
 /* HERO */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:grid;align-items:center;background:radial-gradient(ellipse at 62% 62%,#3d3631,#141211 72%);overflow:hidden;padding:80px max(6vw,20px)}
@@ -187,7 +189,7 @@ input[type=datetime-local]{font:inherit;font-size:16px;min-height:48px;padding:0
 .share button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#e9f1f1;font-size:13px}
 .share button:hover{border-color:var(--ember);color:#fff}
 .toast{min-height:1.4em;margin-top:10px;font-size:13px;color:#ffc7a8}
-.dshare{justify-content:center;margin-top:14px}.dshare,.dlg>div>div{background:none;border:0;padding:0;box-shadow:none;width:auto}.dshare button{background:rgba(255,255,255,.06)}
+.dshare{justify-content:center;margin-top:14px}.dshare{background:none;border:0;padding:0;box-shadow:none;width:auto}.dshare button{background:rgba(255,255,255,.06)}
 .dshare button[data-sh=kakao],.dshare button[data-sh=insta]{background:var(--ember);border-color:var(--ember);color:#fff;font-weight:600}
 .dlg .toast{margin-top:8px}.dlg #dlgX{margin-top:6px}
 .dlg{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(8,11,12,.86);overflow:auto;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.dlg[hidden]{display:none}

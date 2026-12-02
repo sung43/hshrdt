@@ -41,7 +41,7 @@ const SND={on:false,ctx:null,last:0,noise:null,
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.16+.16*w);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.36);
   const n=c.createBufferSource(),f=c.createBiquadFilter(),g2=c.createGain();n.buffer=this.noise;f.type='lowpass';f.frequency.value=900+1400*(1-w);g2.gain.setValueAtTime(vol*.5,t);g2.gain.exponentialRampToValueAtTime(.001,t+.06);n.connect(f).connect(g2).connect(c.destination);n.start(t);n.stop(t+.07)}};
 $('snd').addEventListener('click',()=>{SND.init();if(!SND.ctx){$('sndT').textContent='소리 미지원';return}SND.on=!SND.on;if(SND.on&&SND.ctx.state==='suspended')SND.ctx.resume();
- $('snd').setAttribute('aria-pressed',String(SND.on));$('sndT').textContent=SND.on?'소리 켬':'소리 끔';$('sndW').setAttribute('opacity',SND.on?'1':'.3');burnAudio()});
+ $('snd').setAttribute('aria-pressed',String(SND.on));$('sndT').textContent=SND.on?'소리 켬':'소리 켜기';$('snd').classList.remove('hint');$('sndW').setAttribute('opacity',SND.on?'1':'.3');burnAudio()});
 function burnAudio(){if(typeof lit!=='undefined')SND.ambSet(lit&&heroOn)}
 
 /* ---------- 습관 입력 ---------- */
@@ -290,7 +290,7 @@ const ART={
   <circle cx="124" cy="18" r="10" fill="url(#wm2)" stroke="#9aa4aa"/><circle cx="80" cy="100" r="52" fill="url(#wm2)" stroke="#9aa4aa"/><circle cx="80" cy="100" r="41" fill="url(#wm3)"/>
   <path d="M51 86A33 33 0 0 1 92 68" stroke="#fff" stroke-opacity=".4" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="126" y="90" width="7" height="20" rx="3.5" fill="#a4adb2"/>
   <rect x="14" y="170" width="18" height="8" rx="2" fill="#6b7478"/><rect x="128" y="170" width="18" height="8" rx="2" fill="#6b7478"/>`],
- lt:[260,162,`<defs>${G4('lt1',0,1,['#e8ebed','#b6bcc0'])}${G4('lt2',1,1,['#1f6f6a','#2d3a7a','#c4577a','#f5a17a'])}${G4('lt3',0,1,['#e3e7e9','#a7aeb2'])}</defs>
+ lt:[260,162,`<defs>${G4('lt2',1,1,['#1f6f6a','#2d3a7a','#c4577a','#f5a17a'])}${G4('lt3',0,1,['#e3e7e9','#a7aeb2'])}</defs>
   <rect x="38" y="4" width="184" height="118" rx="9" fill="#23282b"/><rect x="45" y="11" width="170" height="104" rx="3" fill="url(#lt2)"/>
   <path d="M45 80C90 50 130 110 215 66V115H45Z" fill="#0f1433" opacity=".45"/><circle cx="130" cy="7.5" r="1.6" fill="#555"/>
   <path d="M28 122H232L258 150H2Z" fill="url(#lt3)"/><path d="M2 150H258V155Q258 160 252 160H8Q2 160 2 155Z" fill="#8f979b"/>
@@ -494,7 +494,7 @@ new IntersectionObserver(es=>{srOn=es[0].isIntersecting;if(srOn){if(!srInit){srI
 let qt=+st.get('nq-start')||0;
 const pad=n=>String(n).padStart(2,'0');
 const dur=h=>h<1?Math.ceil(h*60)+'분':h<48?Math.ceil(h)+'시간':h<24*60?Math.ceil(h/24)+'일':(h/8760).toFixed(1)+'년';
-function setStart(t){qt=t;t?st.set('nq-start',String(t)):st.del('nq-start');tick()}
+function setStart(t){qt=t;t?st.set('nq-start',String(t)):st.del('nq-start');if(t){const o=new Date(t).getTimezoneOffset();$('qd').value=new Date(t-o*6e4).toISOString().slice(0,16)}tick()}
 $('startNow').addEventListener('click',()=>setStart(Date.now()));
 $('qd').addEventListener('change',e=>{const t=new Date(e.target.value).getTime();if(t&&t<=Date.now())setStart(t)});
 $('reset').addEventListener('click',()=>{$('qd').value='';setStart(0)});
@@ -527,7 +527,7 @@ async function makeCard(){try{await document.fonts.ready}catch(_){}
  g.fillStyle='#7f9799';g.font=`400 13px ${F}`;g.fillText(`하루 ${perDay}개비 · 한 갑 ${price.toLocaleString('ko-KR')}원 기준`,X,Hh-70);
  g.fillStyle='#ff5a1f';g.fillRect(X,Hh-48,28,3);g.fillStyle='#cfdcdd';g.font=`600 14px ${F}`;g.fillText('금연상담전화 1544-9030',X+40,Hh-42);
  return cv}
-const toast=t=>{const els=[$('toast2')];els.forEach(e=>e.textContent=t);clearTimeout(toast.h);toast.h=setTimeout(()=>els.forEach(e=>e.textContent=''),4200)};
+const toast=t=>{const e=$('toast2');e.textContent=t;clearTimeout(toast.h);toast.h=setTimeout(()=>e.textContent='',4200)};
 const pageURL=()=>/^https?:/.test(location.protocol)?location.href.split('#')[0]:'';
 const shareMsg=()=>`오늘부터 담배를 끕니다. 1년이면 ${won(daily()*365)}, 10년 동안 나스닥100에 넣었다면 ${won(fv(3650))}. #마지막한개비이후`+(pageURL()?' '+pageURL():'');
 const cardFile=async()=>{const cv=await makeCard();const b=await new Promise(r=>cv.toBlob(r,'image/png'));return new File([b],'금연-선언-카드.png',{type:'image/png'})};
