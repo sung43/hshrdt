@@ -138,7 +138,7 @@ open index.html   # Windows는 start index.html
 |---|---|
 | 20분·12시간·2~12주·1~9개월·1년·10년·15년 건강 변화 | [WHO, Health benefits of smoking cessation](https://www.who.int/news-room/q-a-detail/health-benefits-of-smoking-cessation) |
 | 48시간 후각·미각 회복 | [WHO 동지중해 지역사무소, 금연 타임라인](https://www.emro.who.int/timeliner/index.html) |
-| 1~9개월 섬모 회복, 5~15년 뇌졸중 위험 | 미국암학회(American Cancer Society), *Health Benefits of Quitting Smoking Over Time* |
+| 1~9개월 섬모 회복, 5~10년 뇌졸중·입·목·후두암 위험 감소 | 미국암학회(American Cancer Society), *Health Benefits of Quitting Smoking Over Time* |
 | 나스닥100 연환산 복리 수익률 14.25% | [Nasdaq, Celebrating 40 Years of the Nasdaq-100 Index](https://www.nasdaq.com/press-release/celebrating-40-years-nasdaq-100-indexr-ndxr-2025-01-31) |
 | 담뱃값 4,500원 | 2015년 인상 이후 일반 궐련 기준 가격 (2026년 언론 보도) |
 
