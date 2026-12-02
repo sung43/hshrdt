@@ -350,7 +350,7 @@ const total=days=>mode==='ndx'?fv(days):mode==='my'?fvR(days,myR/100):days*daily
 const need=p=>{const y=mode==='ndx'?RY:mode==='my'?myR/100:0,r=mRate(y);return r>0?Math.log(p*r/(daily()*MD)+1)/Math.log(1+r)*MD:p/daily()};
 $('seg').innerHTML=`<div class="per"><label for="per">금연 기간 <output id="perOut">${piLab(prIdx)}</output></label>
  <input type="range" id="per" min="0" max="${PI_MAX}" step="1" value="${prIdx}" aria-valuetext="${piLab(prIdx)}">
- <div class="ticks" aria-hidden="true">${[0,5,11,15,20,30,40].map(i=>`<span style="--i:${i}">${piLab(i)}</span>`).join('')}</div></div><button id="zg" aria-pressed="false">계속 피운다면?</button>`;
+ <div class="ticks" aria-hidden="true">${[0,5,11,15,20,30,40].map(i=>`<span style="--i:${i}">${piLab(i)}</span>`).join('')}</div></div>`;
 $('shelf').innerHTML=PR.map(p=>`<div class="pc" id="pc-${p.k}" data-k="${p.k}" tabindex="0">${svgOf(p.k).replace('<svg ','<svg aria-hidden="true" preserveAspectRatio="xMidYMid meet" ')}<b>${p.n}</b><span class="pr">약 ${(p.p/10000).toLocaleString('ko-KR')}만 원</span><br><span class="st"></span></div>`).join('');
 const dlabel=d=>d<60?Math.ceil(d)+'일':d<730?Math.ceil(d/30)+'개월':(Math.ceil(d/365*10)/10)+'년';
 const sc2=$('srC'),cx2=sc2.getContext('2d'),fx2=$('srFx').getContext('2d'),RC=new Map(),COARSE=matchMedia('(pointer: coarse)').matches;
@@ -468,12 +468,11 @@ function showroom(drop){
  if(drop!==false){const have=new Set(bodies.map(b=>b.p).concat(queue));own.filter(p=>!have.has(p)).sort((a,b)=>ART[b.k][0]*ART[b.k][1]*b.d-ART[a.k][0]*ART[a.k][1]*a.d).forEach(p=>queue.push(p))}
  kick();
 }
-$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.id==='zg'){zeroG=!zeroG;b.classList.toggle('on',zeroG);b.setAttribute('aria-pressed',String(zeroG));b.textContent=zeroG?'금연으로 되돌리기':'계속 피운다면?';
+$('zg').addEventListener('click',()=>{const b=$('zg');zeroG=!zeroG;b.classList.toggle('on',zeroG);b.setAttribute('aria-pressed',String(zeroG));b.textContent=zeroG?'금연으로 되돌리기':'계속 피운다면?';
   document.querySelector('.studio').classList.toggle('smoked',zeroG);arb.clear();
   for(const o of bodies){o.fy=null;if(zeroG){o.vy-=120+Math.random()*90;o.vx+=(Math.random()-.5)*50;o.va+=(Math.random()-.5)*.8}}
-  kick();return}
- });
+  {const st=document.querySelector('.studio'),r=st.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)st.scrollIntoView({block:r.height<innerHeight?'center':'start',behavior:RM?'auto':'smooth'})}
+  kick()});
 {const r=$('per'),upd=()=>{prIdx=+r.value;prDays=piDays(prIdx);const l=piLab(prIdx);$('perOut').textContent=l;r.setAttribute('aria-valuetext',l);r.style.setProperty('--p',(prIdx/PI_MAX*100)+'%');try{localStorage.setItem('nq-per',String(prIdx))}catch(_){}};
  r.addEventListener('input',()=>{upd();showroom(false)});r.addEventListener('change',()=>{upd();showroom()});upd()}
 $('perDay').addEventListener('change',()=>showroom());$('price').addEventListener('change',()=>showroom());

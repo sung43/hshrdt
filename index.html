@@ -149,10 +149,13 @@
    <button data-m="cash" class="on">그냥 모으기</button><button data-m="ndx">매달 나스닥100에 투자</button><label data-m="my" class="myb">내 이자율 <span class="rate"><input type="number" id="myRate" value="5" min="0" max="30" step="0.1" inputmode="decimal" aria-label="연 복리 이자율(%)">%</span></label>
   </div>
   <div class="sr-total"><span id="srLabel"></span><b id="srTotal">0원</b><em id="srBest"></em></div>
+  <div class="cmp-row">
   <div class="cmp" aria-label="저축과 복리 투자 비교">
    <div class="cr"><span>그냥 모으기</span><div class="trk"><i id="barCash"></i></div><b id="vCash"></b></div>
    <div class="cr ndx"><span>나스닥100 연 14.25% 복리</span><div class="trk"><i id="barNdx"></i></div><b id="vNdx"></b></div>
    <div class="cr my"><span id="lMy">내 이자율 연 5% 복리</span><div class="trk"><i id="barMy"></i></div><b id="vMy"></b></div>
+  </div>
+  <button class="zg" id="zg" aria-pressed="false">계속 피운다면?</button>
   </div>
   <div class="studio">
    <canvas id="srC" aria-label="아낀 돈으로 살 수 있는 제품이 쌓이는 쇼룸"></canvas>
