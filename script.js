@@ -41,7 +41,7 @@ const SND={on:false,ctx:null,last:0,noise:null,
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.16+.16*w);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.36);
   const n=c.createBufferSource(),f=c.createBiquadFilter(),g2=c.createGain();n.buffer=this.noise;f.type='lowpass';f.frequency.value=900+1400*(1-w);g2.gain.setValueAtTime(vol*.5,t);g2.gain.exponentialRampToValueAtTime(.001,t+.06);n.connect(f).connect(g2).connect(c.destination);n.start(t);n.stop(t+.07)}};
 $('snd').addEventListener('click',()=>{SND.init();if(!SND.ctx){$('sndT').textContent='소리 미지원';return}SND.on=!SND.on;if(SND.on&&SND.ctx.state==='suspended')SND.ctx.resume();
- $('snd').setAttribute('aria-pressed',String(SND.on));$('sndT').textContent=SND.on?'소리 켬':'소리 켜기';$('snd').classList.remove('hint');$('sndW').setAttribute('opacity',SND.on?'1':'.3');burnAudio()});
+ $('snd').setAttribute('aria-pressed',String(SND.on));$('sndT').textContent=SND.on?'소리 켬':'소리 켜기';$('snd').classList.remove('pulse');$('sndW').setAttribute('opacity',SND.on?'1':'.3');burnAudio()});
 function burnAudio(){if(typeof lit!=='undefined')SND.ambSet(lit&&heroOn)}
 
 /* ---------- 습관 입력 ---------- */
@@ -494,7 +494,7 @@ new IntersectionObserver(es=>{srOn=es[0].isIntersecting;if(srOn){if(!srInit){srI
 let qt=+st.get('nq-start')||0;
 const pad=n=>String(n).padStart(2,'0');
 const dur=h=>h<1?Math.ceil(h*60)+'분':h<48?Math.ceil(h)+'시간':h<24*60?Math.ceil(h/24)+'일':(h/8760).toFixed(1)+'년';
-function setStart(t){qt=t;t?st.set('nq-start',String(t)):st.del('nq-start');if(t){const o=new Date(t).getTimezoneOffset();$('qd').value=new Date(t-o*6e4).toISOString().slice(0,16)}tick()}
+function setStart(t){qt=t;t?st.set('nq-start',String(t)):st.del('nq-start');if(t){const o=new Date(t).getTimezoneOffset();const v=new Date(t-o*6e4).toISOString().slice(0,16);if(v>$('qd').max)$('qd').max=v;$('qd').value=v}tick()}
 $('startNow').addEventListener('click',()=>setStart(Date.now()));
 $('qd').addEventListener('change',e=>{const t=new Date(e.target.value).getTime();if(t&&t<=Date.now())setStart(t)});
 $('reset').addEventListener('click',()=>{$('qd').value='';setStart(0)});
