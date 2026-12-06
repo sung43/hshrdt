@@ -24,7 +24,7 @@
    <div class="actions">
     <button class="btn" id="snuff" aria-pressed="false">불 끄기</button>
     <button class="ghost" id="flick">재 털기</button>
-    <p class="hint" id="hint">스크롤을 내리면 금연 후 15년이 펼쳐집니다 ↓</p>
+    <a class="hint" id="hint" href="#habit">스크롤을 내리면 금연 후 15년이 펼쳐집니다 ↓</a>
    </div>
   </div>
   <svg class="scene" viewBox="0 0 640 400" role="img" aria-label="크리스털 재떨이 위에서 타고 있는 담배">
@@ -91,8 +91,8 @@
 <section class="band habit" id="habit">
  <div class="wrap habit-grid">
   <div class="rv">
-   <h2>먼저, 당신의 하루를 알려 주세요</h2>
-   <p class="sub">여기 넣은 값으로 이 페이지의 모든 금액이 다시 계산됩니다. 기본값은 2015년부터 이어지고 있는 일반 궐련 한 갑 4,500원입니다.</p>
+   <h2>하루에 몇 개비 피우시나요?</h2>
+   <p class="sub">개비 수에 따라 아래 절약액과 회복 기록이 바뀝니다.</p>
   </div>
   <div class="ctrl rv">
    <label for="perDay">하루에 피우는 개비 <output id="perDayOut">10개비</output></label>
@@ -100,9 +100,9 @@
    <label for="price">한 갑(20개비) 가격 <output id="priceOut">4,500원</output></label>
    <input type="range" id="price" min="3000" max="10000" step="100" value="4500">
    <div class="sum">
-    <div><span>하루</span><b id="sDay">-</b></div>
-    <div><span>1년</span><b id="sYear">-</b></div>
-    <div><span>10년</span><b id="s10">-</b></div>
+    <div><span>하루</span><b id="sDay">-</b><div class="gg" aria-hidden="true"><i style="--w:.03%"></i></div><small>10년의 1/3,650</small></div>
+    <div><span>1년</span><b id="sYear">-</b><div class="gg" aria-hidden="true"><i style="--w:10%"></i></div><small>10년의 1/10</small></div>
+    <div class="s10"><span>10년이면</span><b id="s10">-</b><div class="gg" aria-hidden="true"><i style="--w:100%"></i></div><small>하루치의 3,650배</small></div>
    </div>
   </div>
  </div>
@@ -118,9 +118,9 @@
    </div>
    <div class="st-f">
     <div class="scan">
-     <div class="scan-h"><span>신체 변화 · 끌어 회전</span><span id="scanT">20분</span></div>
+     <span class="rot" id="rotIc" role="img" aria-label="드래그하여 인체 회전" title="드래그하여 인체 회전"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4V28" stroke-dasharray="2 3"/><path d="M8 13.4A12 4.6 0 1 0 22 12.6"/><path d="M19.4 9.8L22.6 12.6L18.8 14.6"/><circle cx="16" cy="9" r="2.6"/></svg></span>
      <canvas id="bodyC" aria-label="장기별 회복 상태를 빛으로 보여주는 3D 인체. 마우스로 돌려 볼 수 있습니다."></canvas>
-     <div class="ecg"><span aria-hidden="true">심박</span><div aria-hidden="true"><svg viewBox="0 0 300 28"><path id="ecgP" d="M0 14H50L56 8L62 21L68 2L74 26L80 14H150L156 8L162 21L168 2L174 26L180 14H300" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linejoin="round"/></svg></div><b id="bpm" aria-live="off">92 BPM</b></div>
+     <div class="ecg"><span aria-hidden="true">심박</span><div aria-hidden="true"><svg id="ecgSvg" viewBox="0 0 300 28"><path id="ecgP" d="M0 14H20L26 8L32 21L38 2L44 26L50 14H95L101 8L107 21L113 2L119 26L125 14H170L176 8L182 21L188 2L194 26L200 14H245L251 8L257 21L263 2L269 26L275 14H300" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linejoin="round"/></svg></div><b id="bpm" aria-live="off">92 BPM</b></div>
     </div>
    </div>
    <div class="st-d" aria-live="polite">
@@ -143,7 +143,6 @@
     <h2>아낀 돈이면 이걸 살 수 있습니다</h2>
     <p>기간을 고르면 그동안 아낀 돈으로 살 수 있는 제품이 쇼룸에 떨어집니다. 제품을 잡아 던지거나 쌓아 보세요.</p>
    </div>
-   <div class="seg" id="seg" role="group" aria-label="금연 기간 선택"></div>
   </div>
   <div class="sr-mode" role="group" aria-label="모으는 방식">
    <button data-m="cash" class="on">그냥 모으기</button><button data-m="ndx">매달 나스닥100에 투자</button><label data-m="my" class="myb">내 이자율 <span class="rate"><input type="number" id="myRate" value="5" min="0" max="30" step="0.1" inputmode="decimal" aria-label="연 복리 이자율(%)">%</span></label>
@@ -152,11 +151,13 @@
   <div class="cmp-row">
   <div class="cmp" aria-label="저축과 복리 투자 비교">
    <div class="cr"><span>그냥 모으기</span><div class="trk"><i id="barCash"></i></div><b id="vCash"></b></div>
-   <div class="cr ndx"><span>나스닥100 연 14.25% 복리</span><div class="trk"><i id="barNdx"></i></div><b id="vNdx"></b></div>
+   <div class="cr ndx"><span>나스닥100 연 14.25% <span class="nw">복리<button type="button" class="tipb" id="tipB" aria-label="투자 계산 기준 보기" aria-describedby="ndxTip" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="6.2" r="1.15" fill="currentColor"/><path d="M10 9V14.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></span></span><div class="trk"><i id="barNdx"></i></div><b id="vNdx"></b></div>
    <div class="cr my"><span id="lMy">내 이자율 연 5% 복리</span><div class="trk"><i id="barMy"></i></div><b id="vMy"></b></div>
+   <div class="tip" id="ndxTip" role="tooltip" hidden><p>투자 계산: [내 이자율]에는 0~30% 사이의 연 복리 이자율을 직접 넣어 비교할 수 있습니다(같은 방식의 월 복리 계산). 매달 아낀 돈을 그달 말에 나스닥100 지수에 넣고, 1985년 출범 이후 연환산 복리 수익률 14.25%(나스닥 발표, 2024년 말 기준)가 매년 똑같이 이어진다고 가정했습니다. 실제 지수는 2000~2002년처럼 크게 떨어진 해도 있었고, 과거 수익률이 미래를 보장하지 않습니다. 환율·세금·수수료는 빼고 계산했으며 투자 권유가 아닙니다.</p><p>가격은 2026년 국내에서 흔히 보이는 판매가를 반올림한 대략적인 예시이며, 브랜드와 모델에 따라 차이가 큽니다. 제품 그림은 특정 브랜드가 아닌 일반적인 모습으로 직접 그렸습니다. 살 수 있는 제품 카드를 누르면 쇼룸에 하나 더 떨어집니다(최대 24개).</p></div>
   </div>
   <button id="zg" aria-pressed="false">계속 피운다면?</button>
   </div>
+  <div class="seg" id="seg" role="group" aria-label="금연 기간 선택"></div>
   <div class="studio">
    <canvas id="srC" aria-label="아낀 돈으로 살 수 있는 제품이 쌓이는 쇼룸"></canvas>
    <canvas id="srFx" aria-hidden="true"></canvas>
@@ -164,7 +165,6 @@
    <p class="sr-smoke" aria-live="polite">계속 피운다면, 이 모든 것이 연기와 함께 허공으로 흩어집니다.</p>
   </div>
   <div class="shelf" id="shelf"></div>
-  <p class="note">투자 계산: [내 이자율]에는 0~30% 사이의 연 복리 이자율을 직접 넣어 비교할 수 있습니다(같은 방식의 월 복리 계산). 매달 아낀 돈을 그달 말에 나스닥100 지수에 넣고, 1985년 출범 이후 연환산 복리 수익률 14.25%(나스닥 발표, 2024년 말 기준)가 매년 똑같이 이어진다고 가정했습니다. 실제 지수는 2000~2002년처럼 크게 떨어진 해도 있었고, 과거 수익률이 미래를 보장하지 않습니다. 환율·세금·수수료는 빼고 계산했으며 투자 권유가 아닙니다.<br>가격은 2026년 국내에서 흔히 보이는 판매가를 반올림한 대략적인 예시이며, 브랜드와 모델에 따라 차이가 큽니다. 제품 그림은 특정 브랜드가 아닌 일반적인 모습으로 직접 그렸습니다. 살 수 있는 제품 카드를 누르면 쇼룸에 하나 더 떨어집니다(최대 24개).</p>
  </div>
 </section>
 
@@ -188,7 +188,7 @@
    </div>
    <p class="next" id="cnext"></p>
    <div class="bar"><i id="cbar"></i></div>
-   <button class="btn cardbtn" id="saveCard">선언 카드 저장</button>
+   <button class="ghost cardbtn" id="saveCard">선언 카드 저장</button>
   </div>
  </div>
 </section>
@@ -199,7 +199,7 @@
    <h2>혼자 참지 않아도 됩니다</h2>
    <p>금연은 의지만의 문제가 아닙니다. 상담과 금연 보조 치료를 함께 받으면 성공 가능성이 높아집니다. 가까운 보건소 금연클리닉도 무료로 이용할 수 있어요.</p>
   </div>
-  <a class="tel" href="tel:15449030"><small>금연상담전화 (무료)</small>1544-9030</a>
+  <a class="tel" href="tel:15449030" aria-label="금연상담전화 1544-9030, 무료로 전화 걸기"><span class="tel-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.2 2.8H9.6L11.4 7.4L9.1 9.1A12.4 12.4 0 0 0 14.9 14.9L16.6 12.6L21.2 14.4V16.8A2.6 2.6 0 0 1 18.6 19.4C10.6 19.4 4.6 13.4 4.6 5.4A2.6 2.6 0 0 1 7.2 2.8Z" fill="currentColor"/></svg></span><span class="tel-t"><small>금연상담전화 (무료)</small><span class="tel-n">1544-9030</span></span></a>
  </div>
 </section>
 
